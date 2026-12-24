@@ -10,11 +10,13 @@ void findMinMax(int arr[], int n, int *min, int *max) {
     int *p = arr;
     *min = *p;
     *max = *p;
-    for(int i = 1; i<n; i++){
-        if(*p < *min){
+    p++;
+
+    for (int i = 1; i < n; i++) {
+        if (*p < *min) {
             *min = *p;
         }
-        if(*p > *max ){
+        if (*p > *max) {
             *max = *p;
         }
         p++;
@@ -22,21 +24,15 @@ void findMinMax(int arr[], int n, int *min, int *max) {
 }
 
 void reverseArray(int *arr, int n) {
-    
-    int *p = arr;
     int *left = arr;
     int *right = arr + n - 1;
 
-    while(left<right){
-    for(int i=0; i<n/2; i++){
-        swap(left,right);
+    while (left < right) {
+        swap(left, right);
         left++;
         right--;
     }
-
-    }
 }
-
 
 int main(void) {
 
