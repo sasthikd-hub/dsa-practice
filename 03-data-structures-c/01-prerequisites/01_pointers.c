@@ -46,15 +46,16 @@ int main(void) {
 
     swap(&x, &y);
 
-    reverseArray(arr2,5);
+    reverseArray(arr2, 5);
 
-    printf("%d %d", x, y);
+    printf("%d %d\n", x, y);
     printf("Minimum: %d\n", min);
     printf("Maximum: %d\n", max);
 
     for (int i = 0; i < 5; i++) {
         printf("%d ", arr2[i]);
     }
+    printf("\n");
 
     return 0;
 }
