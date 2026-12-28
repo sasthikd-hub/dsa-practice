@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 typedef struct {
     int age;
@@ -51,6 +52,46 @@ void displayAll(Student *s, int n){
 
 }
 
+void createStudent(void) {
+
+    Student *d = malloc(sizeof(Student));
+
+    if(d == NULL){
+        printf("Allocation unsuccessful!\n");
+        return;
+    }
+
+    printf("Enter the age: ");
+    scanf("%d",&d->age);
+    printf("Enter the name: ");
+    scanf("%49s",d->name);
+    printf("Enter the marks: ");
+    scanf("%f",&d->marks);
+
+    displayPointer(d);
+
+    free(d);
+}
+
+Student *allocateStudent(void) {
+
+    Student *d = malloc(sizeof(Student));
+
+    if(d == NULL){
+        printf("Allocation not successful!\n");
+        return NULL;
+    }
+
+    printf("Enter the age: ");
+    scanf("%d",&d->age);
+    printf("Enter the name: ");
+    scanf("%49s",d->name);
+    printf("Enter the marks: ");
+    scanf("%f",&d->marks);
+
+    return d;
+}
+
 int main(void){
 
     Student a = {18,"John",94.1};
@@ -87,6 +128,19 @@ int main(void){
     printf("\n");
 
     displayAll(students,3);
+
+    createStudent();
+
+    Student *ptr = allocateStudent();
+
+    if(ptr == NULL){
+        printf("Allocation unsuccessful!\n");
+        return 1;
+    }
+
+    displayPointer(ptr);
+
+    free(ptr);
 
     return 0;
 }
