@@ -10,7 +10,6 @@ void displayList(Node *head) {
 
     Node *temp = head;
 
-    // Your code here
     while(temp != NULL){
 
         printf("%d -> ",temp->data);
@@ -42,7 +41,6 @@ void freeList(Node *head) {
 
     Node *temp = head;
 
-    // Your code here
     while (temp != NULL) {
 
         Node *nextNode = temp->next;
@@ -68,6 +66,20 @@ Node *insertBeginning(Node *head, int value) {
 
 }
 
+int countNodes(Node *head){
+
+    int count = 0;
+
+    Node *temp = head;
+
+    while(temp != NULL){
+        count++;
+        temp = temp->next;
+    }
+
+    return count;
+}
+
 int main(void) {
 
     Node a = {10, NULL};
@@ -91,7 +103,6 @@ int main(void) {
     Node *second = createNode(20);
     Node *third = createNode(30);
 
-    // Check whether all allocations succeeded
     if(first == NULL || second == NULL || third == NULL){
         printf("Allocation not successful!\n");
         free(first);
@@ -101,19 +112,16 @@ int main(void) {
 
     }
 
-    // Connect first to second
     first->next = second;
 
-    // Connect second to third
     second->next = third;
 
-    // Create head pointer
     Node *head2 = first;
 
-    // Call displayList()
     displayList(head2);
 
-    // Free all three nodes
+    printf("Number of nodes: %d",countNodes(head2));
+
     free(first);
     free(second);
     free(third);
